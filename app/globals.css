@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Floating-element layout contract
+ * --------------------------------
+ * The embedded chat widget (components/chat/ChatWidget.tsx) owns the RIGHT edge
+ * of the viewport: its launcher sits bottom-right (or as a mid-right side tab,
+ * depending on the agent's appearance settings), and its teaser bubbles stack
+ * bottom-right, up to 300px wide, 24px from the edge. Everything we float stays
+ * out of that zone:
+ *   - Back-to-top button -> bottom-LEFT corner
+ *   - Cookie banner      -> under the header below lg; bottom-left (after back-to-top) on lg+
+ */
+:root {
+  --chat-launcher-zone: 112px; /* 24px offset + 72px max launcher + 16px gap */
+  --chat-teaser-zone: 340px; /* 24px offset + 300px teaser bubbles + 16px gap */
+  --header-h: 72px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    @apply bg-brand-indigo/20 text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-indigo ring-offset-2 ring-offset-white;
+  }
+  .section-dark :focus-visible,
+  .dark-surface :focus-visible {
+    @apply ring-brand-cyan ring-offset-navy-950;
+  }
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .section-dark {
+    @apply relative overflow-hidden bg-navy-950 text-slate-300;
+  }
+  .section-dark h1,
+  .section-dark h2,
+  .section-dark h3,
+  .section-dark h4 {
+    @apply text-white;
+  }
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .card {
+    @apply rounded-3xl border border-slate-200/80 bg-white shadow-soft;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-indigo/20 bg-brand-indigo/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-indigo;
+  }
+  .section-dark .eyebrow {
+    @apply border-white/15 bg-white/5 text-brand-cyan;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-500 transition focus:border-brand-indigo focus:outline-none focus:ring-2 focus:ring-brand-indigo/30;
+  }
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/30;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Respect users who ask for less motion: kill CSS animations and smooth scroll. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
