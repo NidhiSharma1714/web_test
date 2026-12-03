@@ -14,7 +14,7 @@
 export const CHAT_WIDGET_SRC = "https://wisdom.ai-signity.com/embed/widget.js";
 
 export const AGENTS = {
-  agent1: "cmw0mo6ql02w9ld0ia73u4ep6",
+  agent1: "cmx490trh005fmz0iqu0tz0es", // Netzilla Assistant (replaced Aira)
   agent2: "cmwlpe8bn1dfapg0ib1eiiapr",
   agent3: "cmvxid5ys01mcpd0irjr8dzs6",
 } as const;

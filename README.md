@@ -39,7 +39,7 @@ Each page can load its own chat agent. Agent IDs are kept only in **`config/chat
 
 ```ts
 export const AGENTS = {
-  agent1: "cmw0mo6ql02w9ld0ia73u4ep6",
+  agent1: "cmx490trh005fmz0iqu0tz0es",
   agent2: "cmwlpe8bn1dfapg0ib1eiiapr",
   agent3: "cmvxid5ys01mcpd0irjr8dzs6",
 } as const;
